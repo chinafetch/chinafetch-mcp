@@ -1,0 +1,42 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.chinafetch/chinafetch",
+  "title": "ChinaFetch",
+  "description": "Product data from 1688, Taobao, Tmall, Alibaba.com and AliExpress: prices, stock, reviews, sellers.",
+  "version": "1.0.0",
+  "websiteUrl": "https://docs.chinafetch.com/mcp",
+  "icons": [
+    {
+      "src": "https://mcp.chinafetch.com/icon-256.png",
+      "mimeType": "image/png",
+      "sizes": ["256x256"]
+    },
+    {
+      "src": "https://mcp.chinafetch.com/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.chinafetch.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your ChinaFetch API key, from https://app.chinafetch.com/overview. Claude and ChatGPT can sign in with a ChinaFetch account instead.",
+          "value": "Bearer {api_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "api_key": {
+              "description": "Your ChinaFetch API key",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
